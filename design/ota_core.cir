@@ -1,7 +1,7 @@
 * ETEC314 teaching circuit. D, G, S, B terminal order.
 * X is the first-stage output, REF the mirror reference, TAIL the shared source.
 * Feedback is OUT -> INN. INP is non-inverting at the complete output.
-* Z is the compensation tap. X and Z are externally connected by the selected bench.
+* The testbench connects the selected compensation branch between X and OUT.
 .subckt OTA INP INN OUT VDD VSS BN BP X
 M1 REF INN TAIL VSS EDU_N W=8u L=1u
 M2 X   INP TAIL VSS EDU_N W=8u L=1u

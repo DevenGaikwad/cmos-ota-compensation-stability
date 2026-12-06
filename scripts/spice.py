@@ -261,9 +261,15 @@ def dc_deck(case, swapped=False, load_resistor=None):
 
 
 def pz_deck(case, dc_out=None):
-    sources = [f"VIN inp 0 {case.vcm_v:.16g}", "VPROBE inn out 0" if dc_out is None
-               else f"VPROBE inn 0 {dc_out:.16g}"]
-    steps = ["pz inp 0 out 0 vol pz", "print all"]
+    # The PZ voltage port needs two nodes that are not shorted by a fixed
+    # ideal voltage source. Buffer a resistively grounded auxiliary port
+    # into the exact DC-biased input sources with ideal VCVSs.
+    sources = ["RDRIVE drv 0 1k", f"VCM refp 0 {case.vcm_v:.16g}"]
+    if dc_out is None:
+        sources.extend(["EP inp refp drv 0 1", "VPROBE inn out 0"])
+    else:
+        sources.extend([f"VBREF refn 0 {dc_out:.16g}", "EP inp refp drv 0 0.5", "EN inn refn drv 0 -0.5"])
+    steps = ["pz drv 0 out 0 vol pz", "print all"]
     return render(case, sources, steps), {"simulation.log": "log"}
 
 

@@ -112,6 +112,10 @@ def evaluate(engine, root, case, depth, *, bad_feedback=False, coarse=False):
             y11, y21 = -complex_col(fa, 0), -complex_col(fa, 1)
             y12, y22 = -complex_col(fb, 0), -complex_col(fb, 1)
             tloop = complex_ratio(y12 + y21, y11 + y22)
+            reconstructed = complex_ratio(y12 + y22, y11 + y21)
+            mismatch = float(max(abs(reconstructed - sloop) / np.maximum(abs(sloop), 1e-9)))
+            if mismatch > 5e-4:
+                raise SpiceError(f"Two-port and measured series solutions disagree: {mismatch:.3g} relative.")
             tm = loop_metrics(fa[:, 0], tloop)
             report["two_port_loop"] = tm
             op_left, op_right = operating_point(y_left["op.dat"]), operating_point(y_right["op.dat"])
@@ -124,7 +128,7 @@ def evaluate(engine, root, case, depth, *, bad_feedback=False, coarse=False):
                 raise SpiceError(f"DC mismatch at injection probes: {max_dc_diff:g} V.")
             row.update(pm_deg=tm["pm_deg"], fc_hz=tm["fc_hz"], gain_margin_db=tm["gain_margin_db"],
                        unity_crossings=len(tm["crossings"]), loop_status=tm["status"],
-                       max_probe_dc_delta_v=max_dc_diff)
+                       max_probe_dc_delta_v=max_dc_diff, series_reconstruction_relative_delta=mismatch)
             if tm["fc_hz"] is not None:
                 idx = int(np.argmin(abs(fa[:, 0] - tm["fc_hz"])))
                 row["input_loading_ratio_near_fc"] = float(abs(y22[idx] / y11[idx]))
@@ -337,7 +341,7 @@ def run_suite(args):
     else:
         summary["device_calibration"] = device_calibration(engine, output)
         baseline = comparison_cases()
-        rows = case_matrix(engine, output, baseline, "complete", args.jobs)
+        rows = case_matrix(engine, output, baseline, "extended", args.jobs)
         if any(row["simulation_status"] != "pass" for row in rows):
             csv_rows(output / "cases.csv", rows)
             raise SpiceError("A required baseline analysis failed. See cases.csv and the analysis logs.")
@@ -399,6 +403,8 @@ def run_suite(args):
                 replace(baseline[0], case_id="A11-stress-gear", refined=True, stage="diagnostic", integration="gear"),
                 replace(selected, case_id="A23-coarse-5pF", cl_pf=5, sampling=4, refined=False, stage="diagnostic"),
                 replace(selected, case_id="A23-base-5pF", cl_pf=5, refined=False, stage="diagnostic"),
+                replace(selected, case_id="A11-no-added-comp-2pF", cc_pf=0, rz_ohm=0,
+                        refined=True, stage="diagnostic"),
             ]
             for diagnostic in stress:
                 rows.append(evaluate(engine, output, diagnostic, "extended", coarse=diagnostic.sampling == 4))
