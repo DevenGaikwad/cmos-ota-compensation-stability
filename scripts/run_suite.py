@@ -74,6 +74,7 @@ def evaluate(engine, root, case, depth, *, bad_feedback=False, coarse=False):
     row = {"case_id": case.case_id, "stage": case.stage, "family": case.family,
            "cc_pf": case.cc_pf, "rz_ohm": case.rz_ohm, "cl_pf": case.cl_pf,
            "vdd_v": case.vdd_v, "vcm_v": case.vcm_v, "temp_c": case.temp_c,
+           "bias_mode": case.bias_mode, "bn_v": case.bn, "bp_v": case.bp,
            "n_vto_shift_v": case.n_vto_shift, "p_vto_shift_v": case.p_vto_shift,
            "sampling_ppd": case.points, "refined": case.refined,
            "simulation_status": "pass", "report": f"{case.case_id}/case.json"}
@@ -336,7 +337,8 @@ def run_suite(args):
             raise SpiceError("The case suite needs --cc, --rz and --load.")
         if not (args.cc >= 0 and args.rz >= 0 and args.load > 0) or (args.cc == 0 and args.rz != 0):
             raise SpiceError("Use a positive load and a physical compensation branch.")
-        case = Case("custom", args.cc, args.rz, args.load, vdd_v=args.vdd, vcm_v=args.vcm, temp_c=args.temp)
+        case = Case("custom", args.cc, args.rz, args.load, vdd_v=args.vdd, vcm_v=args.vcm,
+                    temp_c=args.temp, bias_mode=args.bias_mode)
         rows = [evaluate(engine, output, case, "extended")]
     else:
         summary["device_calibration"] = device_calibration(engine, output)
@@ -392,12 +394,24 @@ def run_suite(args):
                 for v, t, l in product(PROFILE["sensitivity_vdd_v"], PROFILE["sensitivity_temp_c"],
                                        PROFILE["core_loads_pf"])
             ]
+            rail_referenced = [
+                replace(case, case_id=case.case_id.replace("A15-", "A15-rail-"),
+                        bias_mode="vsg_referenced", stage="rail-bias-extension")
+                for case in sensitivity
+            ]
             threshold = [
                 replace(selected, case_id=f"A15-model-N{case_key(n)}-P{case_key(p)}", cl_pf=5,
                         n_vto_shift=n, p_vto_shift=p, refined=False, stage="model-sensitivity")
                 for n, p in product((-.02, 0, .02), repeat=2) if n or p
             ]
-            rows += case_matrix(engine, output, tolerances + sensitivity + threshold, "grid", args.jobs)
+            rows += case_matrix(engine, output, tolerances + sensitivity + rail_referenced + threshold,
+                                "grid", args.jobs)
+            for family, trial in (("fixed", sensitivity), ("rail", rail_referenced)):
+                eligible = [r for r in rows if r["stage"] == trial[0].stage and r.get("pm_deg") is not None]
+                limiting = min(eligible, key=lambda r: r["pm_deg"])
+                case = next(case for case in trial if case.case_id == limiting["case_id"])
+                fine = replace(case, case_id=f"A15-{family}-limit-refined", stage="diagnostic", refined=True)
+                rows.append(evaluate(engine, output, fine, "extended"))
             stress = [
                 replace(baseline[0], case_id="A11-stress-fine", refined=True, stage="diagnostic"),
                 replace(baseline[0], case_id="A11-stress-gear", refined=True, stage="diagnostic", integration="gear"),
@@ -440,6 +454,7 @@ def main():
     parser.add_argument("--vdd", type=float, default=PROFILE["vdd_v"])
     parser.add_argument("--vcm", type=float, default=PROFILE["vcm_v"])
     parser.add_argument("--temp", type=float, default=PROFILE["temp_c"])
+    parser.add_argument("--bias-mode", choices=("fixed_voltages", "vsg_referenced"), default="fixed_voltages")
     args = parser.parse_args()
     if not 1 <= args.jobs <= 16:
         parser.error("--jobs must be between 1 and 16.")

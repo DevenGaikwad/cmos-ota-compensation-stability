@@ -53,6 +53,7 @@ class Case:
     stage: str = "comparison"
     integration: str = "trap"
     sampling: int | None = None
+    bias_mode: str = "fixed_voltages"
 
     @property
     def bn(self):
@@ -60,6 +61,8 @@ class Case:
 
     @property
     def bp(self):
+        if self.bias_mode == "vsg_referenced":
+            return self.vdd_v - (PROFILE["vdd_v"] - PROFILE["bp_v"])
         return PROFILE["bp_v"]
 
     @property
