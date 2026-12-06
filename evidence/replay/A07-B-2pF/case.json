@@ -1,0 +1,500 @@
+{
+  "case": {
+    "case_id": "A07-B-2pF",
+    "cc_pf": 6.0,
+    "rz_ohm": 4100,
+    "cl_pf": 2,
+    "vdd_v": 1.8,
+    "vcm_v": 1.0,
+    "temp_c": 27,
+    "refined": false,
+    "n_vto_shift": 0.0,
+    "p_vto_shift": 0.0,
+    "stage": "comparison",
+    "integration": "trap",
+    "sampling": null,
+    "bias_mode": "fixed_voltages"
+  },
+  "fingerprint": "f01ad32b49c6bdd031a6a15757ce576133689a1054af3e0022c85ac71f849e7c",
+  "phase_source": "Tian Y two-port",
+  "evidence_tier": "educational schematic simulation",
+  "op": {
+    "nodes_v": {
+      "inp": 1.0,
+      "inn": 0.998799145984018,
+      "out": 0.998799145984018,
+      "x": 0.7555924717796074,
+      "xu.ref": 1.1013921128919435,
+      "xu.tail": 0.30653299644823395,
+      "vdd": 1.8,
+      "bn": 0.7000000000000001,
+      "bp": 1.1,
+      "0": 0.0
+    },
+    "source_currents_a": {
+      "vsupply": -8.840743727474478e-05,
+      "vbn": 0.0,
+      "vbp": 0.0
+    },
+    "devices": {
+      "M1": {
+        "id": 2.5067777932006016e-05,
+        "gm": 0.00028546822640320997,
+        "gds": 4.9351011611525e-07,
+        "gmbs": 5.690805782790708e-05,
+        "von": 0.5166404616162683,
+        "vdsat": 0.17562568791951572,
+        "type": "NMOS",
+        "drain_current_into_d_a": 2.5067777932006016e-05,
+        "vd_v": 1.1013921128919435,
+        "vg_v": 0.998799145984018,
+        "vs_v": 0.30653299644823395,
+        "vb_v": 0.0,
+        "drive_v": 0.692266149535784,
+        "headroom_v": 0.6192334285241938,
+        "gm_over_id_per_v": 11.387855244988831
+      },
+      "M2": {
+        "id": 2.523875789102587e-05,
+        "gm": 0.00028546344738947525,
+        "gds": 5.002820149258614e-07,
+        "gmbs": 5.690710513207328e-05,
+        "von": 0.5166404616162683,
+        "vdsat": 0.17682654193549774,
+        "type": "NMOS",
+        "drain_current_into_d_a": 2.523875789102587e-05,
+        "vd_v": 0.7555924717796074,
+        "vg_v": 1.0,
+        "vs_v": 0.30653299644823395,
+        "vb_v": 0.0,
+        "drive_v": 0.693467003551766,
+        "headroom_v": 0.27223293339587573,
+        "gm_over_id_per_v": 11.31051887030373
+      },
+      "M3": {
+        "id": 2.506777793200599e-05,
+        "gm": 0.00020166518057814056,
+        "gds": 4.944470522586575e-07,
+        "gmbs": 4.820719866671606e-05,
+        "von": -0.45,
+        "vdsat": -0.24860788710805654,
+        "type": "PMOS",
+        "drain_current_into_d_a": -2.506777793200599e-05,
+        "vd_v": 1.1013921128919435,
+        "vg_v": 1.1013921128919435,
+        "vs_v": 1.8,
+        "vb_v": 1.8,
+        "drive_v": 0.6986078871080565,
+        "headroom_v": 0.45,
+        "gm_over_id_per_v": 8.044796835409128
+      },
+      "M4": {
+        "id": 2.523875789102572e-05,
+        "gm": 0.0002030406768683751,
+        "gds": 4.944470522586575e-07,
+        "gmbs": 4.853600517034039e-05,
+        "von": -0.45,
+        "vdsat": -0.24860788710805654,
+        "type": "PMOS",
+        "drain_current_into_d_a": -2.523875789102572e-05,
+        "vd_v": 0.7555924717796074,
+        "vg_v": 1.1013921128919435,
+        "vs_v": 1.8,
+        "vb_v": 1.8,
+        "drive_v": 0.6986078871080565,
+        "headroom_v": 0.795799641112336,
+        "gm_over_id_per_v": 8.044796726726847
+      },
+      "M5": {
+        "id": 5.0306533312981256e-05,
+        "gm": 0.000402452263971586,
+        "gds": 1.0000000000000004e-06,
+        "gmbs": 9.620449195804741e-05,
+        "von": 0.45,
+        "vdsat": 0.25000000000000006,
+        "type": "NMOS",
+        "drain_current_into_d_a": 5.0306533312981256e-05,
+        "vd_v": 0.30653299644823395,
+        "vg_v": 0.7000000000000001,
+        "vs_v": 0.0,
+        "vb_v": 0.0,
+        "drive_v": 0.7000000000000001,
+        "headroom_v": 0.056532996448233896,
+        "gm_over_id_per_v": 7.999999949663316
+      },
+      "M6": {
+        "id": 3.810090145169933e-05,
+        "gm": 0.0002493575854210078,
+        "gds": 7.470940704669612e-07,
+        "gmbs": 5.9607864009946685e-05,
+        "von": 0.45,
+        "vdsat": 0.3055924717796074,
+        "type": "NMOS",
+        "drain_current_into_d_a": 3.810090145169933e-05,
+        "vd_v": 0.998799145984018,
+        "vg_v": 0.7555924717796074,
+        "vs_v": 0.0,
+        "vb_v": 0.0,
+        "drive_v": 0.7555924717796074,
+        "headroom_v": 0.6932066742044105,
+        "gm_over_id_per_v": 6.544663667265707
+      },
+      "M7": {
+        "id": 3.810090145171283e-05,
+        "gm": 0.00030480720512409586,
+        "gds": 7.499999999999997e-07,
+        "gmbs": 7.286285837911527e-05,
+        "von": -0.45,
+        "vdsat": -0.24999999999999994,
+        "type": "PMOS",
+        "drain_current_into_d_a": -3.810090145171283e-05,
+        "vd_v": 0.998799145984018,
+        "vg_v": 1.1,
+        "vs_v": 1.8,
+        "vb_v": 1.8,
+        "drive_v": 0.7,
+        "headroom_v": 0.5512008540159821,
+        "gm_over_id_per_v": 7.999999829673144
+      }
+    },
+    "kcl_a": {
+      "tail": -2.51005063224086e-12,
+      "ref": 2.710505431213761e-20,
+      "x": 1.4907779871675686e-19,
+      "out": -1.349831704744453e-17,
+      "vdd": -2.507217523872729e-19
+    },
+    "kcl_limit_a": 1.0061306662596251e-08,
+    "max_kcl_a": 2.51005063224086e-12,
+    "core_power_w": 0.0001591333870945406,
+    "dc_tracking_error_v": -0.0012008540159820225,
+    "min_headroom_v": 0.056532996448233896,
+    "op_valid": true
+  },
+  "series_loop": {
+    "pm_deg": 71.4154450098696,
+    "fc_hz": 7050412.6822379185,
+    "bracket": [
+      467,
+      468
+    ],
+    "crossings": [
+      {
+        "direction": "down",
+        "bracket": [
+          467,
+          468
+        ],
+        "hz": 7050412.6822379185,
+        "phase_deg": -108.5845549901304
+      }
+    ],
+    "gain_margin_db": null,
+    "phase_crossings": [],
+    "dc_db": 93.57501699845571,
+    "dc_phase_deg": -3.6515381076084457,
+    "sign_valid": true,
+    "status": "resolved"
+  },
+  "two_port_loop": {
+    "pm_deg": 71.26859050708882,
+    "fc_hz": 7059876.169404189,
+    "bracket": [
+      467,
+      468
+    ],
+    "crossings": [
+      {
+        "direction": "down",
+        "bracket": [
+          467,
+          468
+        ],
+        "hz": 7059876.169404189,
+        "phase_deg": -108.73140949291118
+      }
+    ],
+    "gain_margin_db": 68.45132679126574,
+    "phase_crossings": [
+      {
+        "hz": 1194411381.6107054,
+        "db": 68.45132679126574,
+        "direction": "down"
+      }
+    ],
+    "dc_db": 93.5750167921111,
+    "dc_phase_deg": -3.6515596306737534,
+    "sign_valid": true,
+    "status": "resolved"
+  },
+  "follower_ac": {
+    "gain_db": -0.00037754259149391784,
+    "gain_phase_deg": -7.64568241729845e-05,
+    "bw_hz": 10148586.137495076,
+    "peaking_db": 0.0,
+    "peak_hz": 10.0
+  },
+  "open_differential": {
+    "gain_db": 93.57491904037107,
+    "gain_phase_deg": -3.6515381074553734,
+    "bw_hz": 157.32142181835528,
+    "peaking_db": 0.0,
+    "peak_hz": 10.0
+  },
+  "steps": {
+    "small_rise": {
+      "edge_s": 2.005e-07,
+      "initial_v": 0.9937993632745717,
+      "final_v": 1.0037989287649345,
+      "actual_step_v": 0.009999565490362738,
+      "static_error_v": -0.0012010712350654096,
+      "tolerance_v": 9.999565490362739e-05,
+      "settling_s": 8.047132962947482e-08,
+      "settling_status": "settled",
+      "overshoot_pct": 1.276331529546093,
+      "rate_v_s": 273598.7810646634,
+      "edge_10_90_s": 3.246700577112957e-08,
+      "tail_pkpk_v": 4.6629367034256575e-15,
+      "observation_s": 1.9995e-06
+    },
+    "small_fall": {
+      "edge_s": 2.005e-07,
+      "initial_v": 1.0037989287649345,
+      "final_v": 0.9937993632745717,
+      "actual_step_v": -0.009999565490362738,
+      "static_error_v": -0.0012006367254282502,
+      "tolerance_v": 9.999565490362739e-05,
+      "settling_s": 5.656908509163057e-08,
+      "settling_status": "settled",
+      "overshoot_pct": 0.79004371261997,
+      "rate_v_s": -256397.96027442705,
+      "edge_10_90_s": 3.482139308546098e-08,
+      "tail_pkpk_v": 2.886579864025407e-15,
+      "observation_s": 1.9995e-06
+    },
+    "large_rise": {
+      "edge_s": 2.005e-07,
+      "initial_v": 0.9238024820296094,
+      "final_v": 1.0737957706735235,
+      "actual_step_v": 0.14999328864391415,
+      "static_error_v": -0.001204229326476458,
+      "tolerance_v": 0.0014999328864391415,
+      "settling_s": 1.3717316567923627e-07,
+      "settling_status": "settled",
+      "overshoot_pct": 59.443622803341675,
+      "rate_v_s": 9649416.05225833,
+      "edge_10_90_s": 1.2711707085826895e-08,
+      "tail_pkpk_v": 4.884981308350689e-15,
+      "observation_s": 1.9995e-06
+    },
+    "large_fall": {
+      "edge_s": 2.005e-07,
+      "initial_v": 1.0737957706735235,
+      "final_v": 0.9238024820296094,
+      "actual_step_v": -0.14999328864391415,
+      "static_error_v": -0.0011975179703906935,
+      "tolerance_v": 0.0014999328864391415,
+      "settling_s": 7.58762307586147e-08,
+      "settling_status": "settled",
+      "overshoot_pct": 0.13450508366907865,
+      "rate_v_s": -2953640.0933845174,
+      "edge_10_90_s": 4.537852423108485e-08,
+      "tail_pkpk_v": 3.219646771412954e-15,
+      "observation_s": 1.9995e-06
+    }
+  },
+  "closed_pz": {
+    "roots": [
+      {
+        "kind": "pole",
+        "index": 1,
+        "real_rad_s": -18081903390.35961,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 2,
+        "real_rad_s": -15793405030.92279,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 3,
+        "real_rad_s": -4566395476.683561,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 4,
+        "real_rad_s": -63226106.83236643,
+        "imag_rad_s": 43095927.29246738
+      },
+      {
+        "kind": "pole",
+        "index": 5,
+        "real_rad_s": -63226106.83236643,
+        "imag_rad_s": -43095927.29246738
+      },
+      {
+        "kind": "zero",
+        "index": 1,
+        "real_rad_s": -18263788753.23697,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 2,
+        "real_rad_s": -13511273006.37813,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 3,
+        "real_rad_s": -4427981689.302906,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 4,
+        "real_rad_s": -268209573.9748334,
+        "imag_rad_s": 1221373287.1306224
+      },
+      {
+        "kind": "zero",
+        "index": 5,
+        "real_rad_s": -268209573.9748334,
+        "imag_rad_s": -1221373287.130622
+      }
+    ],
+    "status": "pass"
+  },
+  "open_pz": {
+    "roots": [
+      {
+        "kind": "pole",
+        "index": 1,
+        "real_rad_s": -18087720599.62134,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 2,
+        "real_rad_s": -15784510664.46143,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 3,
+        "real_rad_s": -4566853044.927059,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 4,
+        "real_rad_s": -125096633.7999795,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 5,
+        "real_rad_s": -984.5582002599233,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 1,
+        "real_rad_s": -16006721551.33417,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 2,
+        "real_rad_s": -9672622949.846655,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 3,
+        "real_rad_s": -1587918220.661157,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 4,
+        "real_rad_s": 10639178475.259106,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 5,
+        "real_rad_s": 237886301571.8485,
+        "imag_rad_s": 0.0
+      }
+    ],
+    "status": "pass"
+  },
+  "summary": {
+    "case_id": "A07-B-2pF",
+    "stage": "comparison",
+    "family": "B",
+    "cc_pf": 6.0,
+    "rz_ohm": 4100,
+    "cl_pf": 2,
+    "vdd_v": 1.8,
+    "vcm_v": 1.0,
+    "temp_c": 27,
+    "bias_mode": "fixed_voltages",
+    "bn_v": 0.7,
+    "bp_v": 1.1,
+    "n_vto_shift_v": 0.0,
+    "p_vto_shift_v": 0.0,
+    "sampling_ppd": 80,
+    "refined": false,
+    "simulation_status": "pass",
+    "report": "A07-B-2pF/case.json",
+    "op_valid": true,
+    "min_headroom_v": 0.056532996448233896,
+    "dc_tracking_error_v": -0.0012008540159820225,
+    "core_power_w": 0.0001591333870945406,
+    "max_kcl_a": 2.51005063224086e-12,
+    "gm2_s": 0.0002493575854210078,
+    "series_pm_deg": 71.4154450098696,
+    "series_fc_hz": 7050412.6822379185,
+    "pm_deg": 71.26859050708882,
+    "fc_hz": 7059876.169404189,
+    "gain_margin_db": 68.45132679126574,
+    "unity_crossings": 1,
+    "loop_status": "resolved",
+    "max_probe_dc_delta_v": 9.658940314238862e-15,
+    "series_reconstruction_relative_delta": 2.12173554378645e-12,
+    "input_loading_ratio_near_fc": 0.002261724450804386,
+    "closed_loop_bw_hz": 10148586.137495076,
+    "closed_loop_peaking_db": 0.0,
+    "gain_db": 93.57491904037107,
+    "open_f_u_hz": 7064653.790860608,
+    "polarity_positive": true,
+    "small_rise_settling_s": 8.047132962947482e-08,
+    "small_rise_overshoot_pct": 1.276331529546093,
+    "small_rise_tail_pkpk_v": 4.6629367034256575e-15,
+    "small_rise_rate_v_s": 273598.7810646634,
+    "small_rise_static_error_v": -0.0012010712350654096,
+    "small_fall_settling_s": 5.656908509163057e-08,
+    "small_fall_overshoot_pct": 0.79004371261997,
+    "small_fall_tail_pkpk_v": 2.886579864025407e-15,
+    "small_fall_rate_v_s": -256397.96027442705,
+    "small_fall_static_error_v": -0.0012006367254282502,
+    "large_rise_settling_s": 1.3717316567923627e-07,
+    "large_rise_overshoot_pct": 59.443622803341675,
+    "large_rise_tail_pkpk_v": 4.884981308350689e-15,
+    "large_rise_rate_v_s": 9649416.05225833,
+    "large_rise_static_error_v": -0.001204229326476458,
+    "large_fall_settling_s": 7.58762307586147e-08,
+    "large_fall_overshoot_pct": 0.13450508366907865,
+    "large_fall_tail_pkpk_v": 3.219646771412954e-15,
+    "large_fall_rate_v_s": -2953640.0933845174,
+    "large_fall_static_error_v": -0.0011975179703906935,
+    "settling_worst_s": 8.047132962947482e-08,
+    "closed_rhp_poles": 0,
+    "qualification": "pass"
+  }
+}

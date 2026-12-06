@@ -1,0 +1,27 @@
+OTA case A15-fixed-limit-refined
+.include level1.lib
+.include ota_core.cir
+.temp 0
+.options tnom=27 reltol=1e-06 abstol=1e-13
++ vntol=1e-8 method=trap itl4=300
+VSUPPLY vdd 0 1.71
+VBN bn 0 0.7
+VBP bp 0 1.1
+XU inp inn out vdd 0 bn bp x OTA
+CLOAD out 0 5p
+RZ x z 7500
+CC z out 3p
+VIN inp 0 1
+VPROBE inn out DC 0 AC 1
+.control
+set noaskquit
+set numdgt=16
+set wr_singlescale
+set wr_vecnames
+op
+wrdata op.dat v(inp) v(inn) v(out) v(x) v(xu.ref) v(xu.tail) v(vdd) v(bn) v(bp) i(vsupply) i(vbn) i(vbp) @m.xu.m1[id] @m.xu.m1[gm] @m.xu.m1[gds] @m.xu.m1[gmbs] @m.xu.m1[von] @m.xu.m1[vdsat] @m.xu.m2[id] @m.xu.m2[gm] @m.xu.m2[gds] @m.xu.m2[gmbs] @m.xu.m2[von] @m.xu.m2[vdsat] @m.xu.m3[id] @m.xu.m3[gm] @m.xu.m3[gds] @m.xu.m3[gmbs] @m.xu.m3[von] @m.xu.m3[vdsat] @m.xu.m4[id] @m.xu.m4[gm] @m.xu.m4[gds] @m.xu.m4[gmbs] @m.xu.m4[von] @m.xu.m4[vdsat] @m.xu.m5[id] @m.xu.m5[gm] @m.xu.m5[gds] @m.xu.m5[gmbs] @m.xu.m5[von] @m.xu.m5[vdsat] @m.xu.m6[id] @m.xu.m6[gm] @m.xu.m6[gds] @m.xu.m6[gmbs] @m.xu.m6[von] @m.xu.m6[vdsat] @m.xu.m7[id] @m.xu.m7[gm] @m.xu.m7[gds] @m.xu.m7[gmbs] @m.xu.m7[von] @m.xu.m7[vdsat]
+ac dec 320 10 2000000000
+wrdata loop.dat v(out) v(inn) v(x) i(vprobe)
+quit
+.endc
+.end

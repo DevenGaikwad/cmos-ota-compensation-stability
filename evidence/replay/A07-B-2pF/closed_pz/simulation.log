@@ -1,0 +1,25 @@
+stderr Warning: can't find the initialization file spinit.
+stdout ******
+stdout ** ngspice-44.2 shared library
+stdout ** Creation Date: Sun Jan 12 08:19:15 UTC 2025
+stdout ******
+stdout Note: No compatibility mode selected!
+stdout Circuit: ota case a07-b-2pf
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stdout No. of Data Rows : 1
+stdout pole(1) = -1.808190339035961e+10,0.0000000000000000e+00
+stdout pole(2) = -1.579340503092279e+10,0.0000000000000000e+00
+stdout pole(3) = -4.566395476683561e+09,0.0000000000000000e+00
+stdout pole(4) = -6.322610683236643e+07,4.3095927292467378e+07
+stdout pole(5) = -6.322610683236643e+07,-4.309592729246738e+07
+stdout zero(1) = -1.826378875323697e+10,0.0000000000000000e+00
+stdout zero(2) = -1.351127300637813e+10,0.0000000000000000e+00
+stdout zero(3) = -4.427981689302906e+09,0.0000000000000000e+00
+stdout zero(4) = -2.682095739748334e+08,1.2213732871306224e+09
+stdout zero(5) = -2.682095739748334e+08,-1.221373287130622e+09
+stdout ngspice-44.2 done
+stdout Note: 'quit' asks for resetting or detaching ngspice.dll.
+

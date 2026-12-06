@@ -1,0 +1,22 @@
+{
+  "backend": "shared",
+  "version": "44.2",
+  "invocation": [
+    "shared_ngspice.py",
+    "source",
+    "deck.cir"
+  ],
+  "elapsed_s": 0.176888,
+  "status": "pass",
+  "reason": "",
+  "source_sha256": "87f1079d3f59f5fe9ef9ca67c8d4b91a173e51b6d36aceb8478acfd25e110350",
+  "model_sha256": "5f0ed9f45ccec015d343cec2bb0d3783d769bb25f287cd7b234ac2f5cba08b17",
+  "artifacts": {
+    "level1.lib": "5f0ed9f45ccec015d343cec2bb0d3783d769bb25f287cd7b234ac2f5cba08b17",
+    "time.dat": "3e5edd94dbe7365b98027f70f1c38b09f610616893425eed2fd6917faa7ff77a",
+    "targets.dat": "c73d1998f133772e765a6ecbddc235d5c7e3d1c422de3164a6444c77797a6ee7",
+    "deck.cir": "87f1079d3f59f5fe9ef9ca67c8d4b91a173e51b6d36aceb8478acfd25e110350",
+    "ota_core.cir": "0168d346807c887c28c21bfcb4dd7907dd4cbdf3f0f6a41763345cace33389d1",
+    "simulation.log": "a44e6436d0ed007c529ba20d634a57489afd494b629156c5348989ca866c004f"
+  }
+}

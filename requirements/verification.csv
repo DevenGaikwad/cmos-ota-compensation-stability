@@ -1,0 +1,11 @@
+req_id,observable,condition,target,evidence
+R01,Polarity and headroom,nominal core,positive differential gain and device headroom,A03-A04
+R02,AL08 comparison,1pF 2pF 5pF at 1.8V and 27C,six complete matched cases,A07-A11
+R03,PM and crossover,selected design over required loads,PM >=60deg and crossover >=4MHz,A13-final
+R04,Closed-loop settling,10mV independent edges,worst <=750ns at 1 percent,A09 and A13-final
+R05,Core quiescent power,nominal ideal bias,<=250uW,A14
+R06,DC tracking,nominal 1V command,absolute error <=2mV plus verified interval,A05
+R07,Robustness,passive and supply temperature load cases,coverage and limiting case recorded,A13 A15 A23
+R08,Reproduction,supported standalone toolchain,unit and clean smoke replay,A06 A21
+R09,Report and portfolio,PBEL reference and reproducible source,report chart and release,A21-A24
+R10,Institutional migration,approved PDK and Spectre availability,workflow prepared and gated,A19-A20

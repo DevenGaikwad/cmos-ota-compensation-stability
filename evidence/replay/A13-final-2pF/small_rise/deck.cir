@@ -1,0 +1,27 @@
+OTA case A13-final-2pF
+.include level1.lib
+.include ota_core.cir
+.temp 27
+.options tnom=27 reltol=1e-06 abstol=1e-13
++ vntol=1e-8 method=trap itl4=300
+VSUPPLY vdd 0 1.8
+VBN bn 0 0.7
+VBP bp 0 1.1
+XU inp inn out vdd 0 bn bp x OTA
+CLOAD out 0 2p
+RZ x z 7500
+CC z out 3p
+VIN inp 0 DC 0.995 PWL(0 0.995 2e-07 0.995 2.01e-07 1.005 2.2e-06 1.005)
+VPROBE inn out 0
+.control
+set noaskquit
+set numdgt=16
+set wr_singlescale
+set wr_vecnames
+dc VIN 0.995 1.005 0.01
+wrdata targets.dat v(inp) v(out)
+tran 2.5e-10 2.2e-06 0 2.5e-10
+wrdata time.dat v(inp) v(out) v(x) i(vsupply)
+quit
+.endc
+.end

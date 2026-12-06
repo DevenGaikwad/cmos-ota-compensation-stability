@@ -4,3 +4,4 @@ __pycache__/
 runs/
 *.raw
 *.log
+!evidence/replay/**/simulation.log

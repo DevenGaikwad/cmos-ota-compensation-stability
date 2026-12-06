@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "run_id": "20261206T174056Z-880c58ea",
+  "profile": {
+    "schema": 1,
+    "profile": "edu_level1_al08",
+    "evidence_tier": "educational schematic simulation",
+    "vdd_v": 1.8,
+    "vcm_v": 1.0,
+    "bn_v": 0.7,
+    "bp_v": 1.1,
+    "temp_c": 27,
+    "reference_cc_pf": 6.0,
+    "reference_rz_ohm": 4100,
+    "core_loads_pf": [
+      1,
+      2,
+      5
+    ],
+    "cc_grid_pf": [
+      3,
+      4.5,
+      6,
+      7.5,
+      9
+    ],
+    "rz_grid_ohm": [
+      0,
+      2000,
+      3000,
+      4100,
+      5000,
+      6100,
+      7500,
+      9000
+    ],
+    "ac_hz": [
+      10,
+      2000000000
+    ],
+    "points_per_decade": 80,
+    "refined_points_per_decade": 320,
+    "small_step_v": 0.01,
+    "large_step_v": 0.15,
+    "edge_s": 1e-09,
+    "observe_s": 2e-06,
+    "settling_fraction": 0.01,
+    "phase_margin_floor_deg": 60,
+    "loop_crossing_floor_hz": 4000000,
+    "settling_limit_s": 7.5e-07,
+    "dc_tracking_error_limit_v": 0.002,
+    "core_power_limit_w": 0.00025,
+    "load_access_pf": [
+      0.5,
+      3.5,
+      6,
+      8,
+      10
+    ],
+    "sensitivity_vdd_v": [
+      1.71,
+      1.8,
+      1.89
+    ],
+    "sensitivity_temp_c": [
+      0,
+      27,
+      70
+    ]
+  },
+  "engine": "shared",
+  "ngspice_version": "44.2",
+  "python_version": "3.12.16",
+  "source_parent_commit": "1cbbad98e53122107f15118a12b011147584ab85",
+  "source_sha256": {
+    "design/level1.lib": "5f0ed9f45ccec015d343cec2bb0d3783d769bb25f287cd7b234ac2f5cba08b17",
+    "design/ota_core.cir": "0168d346807c887c28c21bfcb4dd7907dd4cbdf3f0f6a41763345cace33389d1",
+    "scripts/diagrams.py": "00601b3ca233c8de1085da003688c5d67df20744182df4c5839baa2f0b03309c",
+    "scripts/make_figures.py": "5885b043a8154423b9df3d3abb934996d870b85d8b3478867597ee5f8456a413",
+    "scripts/metrics.py": "d5927a6bc285d01a0bbd53372ea8f17cf799eeca7287053f2ed84af9888064fe",
+    "scripts/run_suite.py": "9be0c80762560f20a0cedf4d2854d06a2dff9584562a1487c8c017b00a3c6178",
+    "scripts/shared_ngspice.py": "58f35f8ba609c08b515a9945f5f902de682292ed344903e6d1c5e91d008b7193",
+    "scripts/spice.py": "73c7d720690db75ea17b49a4cd5314b5718dd5a0f35bf8ad8504857a933dbb1b",
+    "requirements/profile.json": "948075c70e8706356eb3b458ce372953248d2a6b29c5897073f84831b28396dc"
+  },
+  "suite": "full",
+  "status": "complete",
+  "cases_sha256": "670a4030c9490d15851828fbdac998408d9572f189ca0942e314b60985bfe7ec",
+  "summary_sha256": "1e4fbc0aed6f49523911a8a1fb2aa35721e10032e954eb3cc7475605d7060072"
+}

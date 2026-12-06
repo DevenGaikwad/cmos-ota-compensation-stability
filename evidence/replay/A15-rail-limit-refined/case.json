@@ -1,0 +1,494 @@
+{
+  "case": {
+    "case_id": "A15-rail-limit-refined",
+    "cc_pf": 3,
+    "rz_ohm": 7500,
+    "cl_pf": 5,
+    "vdd_v": 1.71,
+    "vcm_v": 1.0,
+    "temp_c": 0,
+    "refined": true,
+    "n_vto_shift": 0.0,
+    "p_vto_shift": 0.0,
+    "stage": "diagnostic",
+    "integration": "trap",
+    "sampling": null,
+    "bias_mode": "vsg_referenced"
+  },
+  "fingerprint": "43af7036070ceb0b6a2995408590e1f2cb462712710fc7110f4b6192d73e66fd",
+  "phase_source": "Tian Y two-port",
+  "evidence_tier": "educational schematic simulation",
+  "op": {
+    "nodes_v": {
+      "inp": 1.0,
+      "inn": 0.999204119742358,
+      "out": 0.999204119742358,
+      "x": 0.7392659140816704,
+      "xu.ref": 1.0041573775143549,
+      "xu.tail": 0.29987740739801083,
+      "vdd": 1.71,
+      "bn": 0.7000000000000001,
+      "bp": 1.01,
+      "0": 0.0
+    },
+    "source_currents_a": {
+      "vsupply": -7.389257176534655e-05,
+      "vbn": 0.0,
+      "vbp": 0.0
+    },
+    "devices": {
+      "M1": {
+        "id": 2.1575091792473073e-05,
+        "gm": 0.0002839824293075178,
+        "gds": 4.255082766371331e-07,
+        "gmbs": 5.54049444449505e-05,
+        "von": 0.5473800525399284,
+        "vdsat": 0.1519466598044188,
+        "type": "NMOS",
+        "drain_current_into_d_a": 2.1575091792473073e-05,
+        "vd_v": 1.0041573775143549,
+        "vg_v": 0.999204119742358,
+        "vs_v": 0.29987740739801083,
+        "vb_v": 0.0,
+        "drive_v": 0.6993267123443472,
+        "headroom_v": 0.5523333103119252,
+        "gm_over_id_per_v": 13.162513144282014
+      },
+      "M2": {
+        "id": 2.1687802095419916e-05,
+        "gm": 0.0002839785346929186,
+        "gds": 4.2997748383042736e-07,
+        "gmbs": 5.540418460601951e-05,
+        "von": 0.5473800525399284,
+        "vdsat": 0.15274254006206078,
+        "type": "NMOS",
+        "drain_current_into_d_a": 2.1687802095419916e-05,
+        "vd_v": 0.7392659140816704,
+        "vg_v": 1.0,
+        "vs_v": 0.29987740739801083,
+        "vb_v": 0.0,
+        "drive_v": 0.7001225926019892,
+        "headroom_v": 0.2866459666215988,
+        "gm_over_id_per_v": 13.093928718248948
+      },
+      "M3": {
+        "id": 2.1575091792473073e-05,
+        "gm": 0.00020080899717853418,
+        "gds": 4.2549516920872807e-07,
+        "gmbs": 4.6344426513774225e-05,
+        "von": -0.49096090513566204,
+        "vdsat": -0.21488171734998307,
+        "type": "PMOS",
+        "drain_current_into_d_a": -2.1575091792473073e-05,
+        "vd_v": 1.0041573775143549,
+        "vg_v": 1.0041573775143549,
+        "vs_v": 1.71,
+        "vb_v": 1.71,
+        "drive_v": 0.7058426224856451,
+        "headroom_v": 0.49096090513566204,
+        "gm_over_id_per_v": 9.307445785634648
+      },
+      "M4": {
+        "id": 2.1687802095419774e-05,
+        "gm": 0.00020185803978155532,
+        "gds": 4.2549516920872807e-07,
+        "gmbs": 4.658653358322145e-05,
+        "von": -0.49096090513566204,
+        "vdsat": -0.21488171734998307,
+        "type": "PMOS",
+        "drain_current_into_d_a": -2.1687802095419774e-05,
+        "vd_v": 0.7392659140816704,
+        "vg_v": 1.0041573775143549,
+        "vs_v": 1.71,
+        "vb_v": 1.71,
+        "drive_v": 0.7058426224856451,
+        "headroom_v": 0.7558523685683465,
+        "gm_over_id_per_v": 9.30744567353764
+      },
+      "M5": {
+        "id": 4.326289154429569e-05,
+        "gm": 0.00040052910237238704,
+        "gds": 8.600993376964072e-07,
+        "gmbs": 9.243754917525823e-05,
+        "von": 0.48397129702654995,
+        "vdsat": 0.21602870297345012,
+        "type": "NMOS",
+        "drain_current_into_d_a": 4.326289154429569e-05,
+        "vd_v": 0.29987740739801083,
+        "vg_v": 0.7000000000000001,
+        "vs_v": 0.0,
+        "vb_v": 0.0,
+        "drive_v": 0.7000000000000001,
+        "headroom_v": 0.08384870442456072,
+        "gm_over_id_per_v": 9.25802894987489
+      },
+      "M6": {
+        "id": 3.062967787743691e-05,
+        "gm": 0.00023995552457351478,
+        "gds": 6.005912720953798e-07,
+        "gmbs": 5.5378998607738456e-05,
+        "von": 0.48397129702654995,
+        "vdsat": 0.25529461705512047,
+        "type": "NMOS",
+        "drain_current_into_d_a": 3.062967787743691e-05,
+        "vd_v": 0.999204119742358,
+        "vg_v": 0.7392659140816704,
+        "vs_v": 0.0,
+        "vb_v": 0.0,
+        "drive_v": 0.7392659140816704,
+        "headroom_v": 0.7439095026872375,
+        "gm_over_id_per_v": 7.834085801805835
+      },
+      "M7": {
+        "id": 3.062967787745375e-05,
+        "gm": 0.0002930521411454744,
+        "gds": 6.040070291714275e-07,
+        "gmbs": 6.763309219629143e-05,
+        "von": -0.49096090513566204,
+        "vdsat": -0.20903909486433792,
+        "type": "PMOS",
+        "drain_current_into_d_a": -3.062967787745375e-05,
+        "vd_v": 0.999204119742358,
+        "vg_v": 1.01,
+        "vs_v": 1.71,
+        "vb_v": 1.71,
+        "drive_v": 0.7,
+        "headroom_v": 0.501756785393304,
+        "gm_over_id_per_v": 9.567588086232785
+      }
+    },
+    "kcl_a": {
+      "tail": -2.3435973010876333e-12,
+      "ref": 0.0,
+      "x": 1.4230153513872246e-19,
+      "out": -1.683901499141549e-17,
+      "vdd": 4.0657581468206416e-20
+    },
+    "kcl_limit_a": 1e-08,
+    "max_kcl_a": 2.3435973010876333e-12,
+    "core_power_w": 0.0001263562977187426,
+    "dc_tracking_error_v": -0.0007958802576419899,
+    "min_headroom_v": 0.08384870442456072,
+    "op_valid": true
+  },
+  "series_loop": {
+    "pm_deg": 68.77111381233925,
+    "fc_hz": 10486261.479001164,
+    "bracket": [
+      1926,
+      1927
+    ],
+    "crossings": [
+      {
+        "direction": "down",
+        "bracket": [
+          1926,
+          1927
+        ],
+        "hz": 10486261.479001164,
+        "phase_deg": -111.22888618766075
+      }
+    ],
+    "gain_margin_db": null,
+    "phase_crossings": [],
+    "dc_db": 96.40096685427126,
+    "dc_phase_deg": -2.5496543481689056,
+    "sign_valid": true,
+    "status": "resolved"
+  },
+  "two_port_loop": {
+    "pm_deg": 68.63040555799459,
+    "fc_hz": 10486788.306219256,
+    "bracket": [
+      1926,
+      1927
+    ],
+    "crossings": [
+      {
+        "direction": "down",
+        "bracket": [
+          1926,
+          1927
+        ],
+        "hz": 10486788.306219256,
+        "phase_deg": -111.36959444200541
+      }
+    ],
+    "gain_margin_db": null,
+    "phase_crossings": [],
+    "dc_db": 96.40096667560341,
+    "dc_phase_deg": -2.5496810167792896,
+    "sign_valid": true,
+    "status": "resolved"
+  },
+  "follower_ac": {
+    "gain_db": -0.00025650039057564095,
+    "gain_phase_deg": -3.857213443424834e-05,
+    "bw_hz": 13625125.748059686,
+    "peaking_db": 0.30048915722632913,
+    "peak_hz": 5433586.837940702
+  },
+  "open_differential": {
+    "gain_db": 96.40090426456574,
+    "gain_phase_deg": -2.54965434805924,
+    "bw_hz": 225.01845507152078,
+    "peaking_db": 0.0,
+    "peak_hz": 10.0
+  },
+  "steps": {
+    "small_rise": {
+      "edge_s": 2.005e-07,
+      "initial_v": 0.9942042673708957,
+      "final_v": 1.0042039720684763,
+      "actual_step_v": 0.009999704697580603,
+      "static_error_v": -0.0007960279315235574,
+      "tolerance_v": 9.999704697580603e-05,
+      "settling_s": 8.630808272933114e-08,
+      "settling_status": "settled",
+      "overshoot_pct": 8.237206744282366,
+      "rate_v_s": 358161.27053559374,
+      "edge_10_90_s": 2.3519722484628192e-08,
+      "tail_pkpk_v": 4.440892098500626e-16,
+      "observation_s": 1.9995e-06
+    },
+    "small_fall": {
+      "edge_s": 2.005e-07,
+      "initial_v": 1.0042039720684763,
+      "final_v": 0.9942042673708957,
+      "actual_step_v": -0.009999704697580603,
+      "static_error_v": -0.0007957326291042621,
+      "tolerance_v": 9.999704697580603e-05,
+      "settling_s": 8.538391272163667e-08,
+      "settling_status": "settled",
+      "overshoot_pct": 6.527933710946687,
+      "rate_v_s": -357863.56111340626,
+      "edge_10_90_s": 2.372222929628473e-08,
+      "tail_pkpk_v": 1.6653345369377348e-15,
+      "observation_s": 1.9995e-06
+    },
+    "large_rise": {
+      "edge_s": 2.005e-07,
+      "initial_v": 0.9242063293384031,
+      "final_v": 1.0742018998995575,
+      "actual_step_v": 0.14999557056115442,
+      "static_error_v": -0.0007981001004424559,
+      "tolerance_v": 0.0014999557056115443,
+      "settling_s": 1.5729775881325307e-07,
+      "settling_status": "settled",
+      "overshoot_pct": 46.510232113826056,
+      "rate_v_s": 3922278.4550826354,
+      "edge_10_90_s": 3.18115576301022e-08,
+      "tail_pkpk_v": 6.661338147750939e-16,
+      "observation_s": 1.9995e-06
+    },
+    "large_fall": {
+      "edge_s": 2.005e-07,
+      "initial_v": 1.0742018998995575,
+      "final_v": 0.9242063293384031,
+      "actual_step_v": -0.14999557056115442,
+      "static_error_v": -0.000793670661596968,
+      "tolerance_v": 0.0014999557056115443,
+      "settling_s": 8.07179502891654e-08,
+      "settling_status": "settled",
+      "overshoot_pct": 1.78873743693293,
+      "rate_v_s": -5216042.524717193,
+      "edge_10_90_s": 2.6214573552794996e-08,
+      "tail_pkpk_v": 0.0,
+      "observation_s": 1.9995e-06
+    }
+  },
+  "closed_pz": {
+    "roots": [
+      {
+        "kind": "pole",
+        "index": 1,
+        "real_rad_s": -15918050401.14504,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 2,
+        "real_rad_s": -10190613352.52729,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 3,
+        "real_rad_s": -4311194052.08283,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 4,
+        "real_rad_s": -46451737.32760812,
+        "imag_rad_s": 48771201.60569689
+      },
+      {
+        "kind": "pole",
+        "index": 5,
+        "real_rad_s": -46451737.32760812,
+        "imag_rad_s": -48771201.60569689
+      },
+      {
+        "kind": "zero",
+        "index": 1,
+        "real_rad_s": -16665179501.65841,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 2,
+        "real_rad_s": -8629556472.060406,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 3,
+        "real_rad_s": -1261382492.949311,
+        "imag_rad_s": 10982849225.730944
+      },
+      {
+        "kind": "zero",
+        "index": 4,
+        "real_rad_s": -1261382492.949311,
+        "imag_rad_s": -10982849225.73094
+      },
+      {
+        "kind": "zero",
+        "index": 5,
+        "real_rad_s": -100386667.2275344,
+        "imag_rad_s": 0.0
+      }
+    ],
+    "status": "pass"
+  },
+  "open_pz": {
+    "roots": [
+      {
+        "kind": "pole",
+        "index": 1,
+        "real_rad_s": -15921152543.01644,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 2,
+        "real_rad_s": -10184400044.39443,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 3,
+        "real_rad_s": -4357150035.90274,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 4,
+        "real_rad_s": -48226335.5333496,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "pole",
+        "index": 5,
+        "real_rad_s": -1411.045851514607,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 1,
+        "real_rad_s": -15877903087.99948,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 2,
+        "real_rad_s": -9627152886.309042,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 3,
+        "real_rad_s": -99991917.98613523,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 4,
+        "real_rad_s": 177759199540.6193,
+        "imag_rad_s": 0.0
+      },
+      {
+        "kind": "zero",
+        "index": 5,
+        "real_rad_s": 236648856389.57513,
+        "imag_rad_s": 0.0
+      }
+    ],
+    "status": "pass"
+  },
+  "summary": {
+    "case_id": "A15-rail-limit-refined",
+    "stage": "diagnostic",
+    "family": "B",
+    "cc_pf": 3,
+    "rz_ohm": 7500,
+    "cl_pf": 5,
+    "vdd_v": 1.71,
+    "vcm_v": 1.0,
+    "temp_c": 0,
+    "bias_mode": "vsg_referenced",
+    "bn_v": 0.7,
+    "bp_v": 1.01,
+    "n_vto_shift_v": 0.0,
+    "p_vto_shift_v": 0.0,
+    "sampling_ppd": 320,
+    "refined": true,
+    "simulation_status": "pass",
+    "report": "A15-rail-limit-refined/case.json",
+    "op_valid": true,
+    "min_headroom_v": 0.08384870442456072,
+    "dc_tracking_error_v": -0.0007958802576419899,
+    "core_power_w": 0.0001263562977187426,
+    "max_kcl_a": 2.3435973010876333e-12,
+    "gm2_s": 0.00023995552457351478,
+    "series_pm_deg": 68.77111381233925,
+    "series_fc_hz": 10486261.479001164,
+    "pm_deg": 68.63040555799459,
+    "fc_hz": 10486788.306219256,
+    "gain_margin_db": null,
+    "unity_crossings": 1,
+    "loop_status": "resolved",
+    "max_probe_dc_delta_v": 5.651035195342047e-14,
+    "series_reconstruction_relative_delta": 1.129076163542484e-12,
+    "input_loading_ratio_near_fc": 0.0021733581020979996,
+    "closed_loop_bw_hz": 13625125.748059686,
+    "closed_loop_peaking_db": 0.30048915722632913,
+    "gain_db": 96.40090426456574,
+    "open_f_u_hz": 10500449.245532058,
+    "polarity_positive": true,
+    "small_rise_settling_s": 8.630808272933114e-08,
+    "small_rise_overshoot_pct": 8.237206744282366,
+    "small_rise_tail_pkpk_v": 4.440892098500626e-16,
+    "small_rise_rate_v_s": 358161.27053559374,
+    "small_rise_static_error_v": -0.0007960279315235574,
+    "small_fall_settling_s": 8.538391272163667e-08,
+    "small_fall_overshoot_pct": 6.527933710946687,
+    "small_fall_tail_pkpk_v": 1.6653345369377348e-15,
+    "small_fall_rate_v_s": -357863.56111340626,
+    "small_fall_static_error_v": -0.0007957326291042621,
+    "large_rise_settling_s": 1.5729775881325307e-07,
+    "large_rise_overshoot_pct": 46.510232113826056,
+    "large_rise_tail_pkpk_v": 6.661338147750939e-16,
+    "large_rise_rate_v_s": 3922278.4550826354,
+    "large_rise_static_error_v": -0.0007981001004424559,
+    "large_fall_settling_s": 8.07179502891654e-08,
+    "large_fall_overshoot_pct": 1.78873743693293,
+    "large_fall_tail_pkpk_v": 0.0,
+    "large_fall_rate_v_s": -5216042.524717193,
+    "large_fall_static_error_v": -0.000793670661596968,
+    "settling_worst_s": 8.630808272933114e-08,
+    "closed_rhp_poles": 0,
+    "qualification": "pass"
+  }
+}

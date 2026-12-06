@@ -1,0 +1,36 @@
+name: Verify educational OTA
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: SPICE test suite
+        default: smoke
+        type: choice
+        options: [smoke, full]
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install simulator and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice python3.12-venv
+          python3.12 -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          ngspice --version
+      - name: Verify metrics and archived evidence
+        run: |
+          .venv/bin/python -m unittest discover -s tests -v
+          .venv/bin/python -m scripts.verify_public --evidence evidence
+      - name: Run the simulator suite
+        env:
+          OTA_SUITE: ${{ inputs.suite || 'smoke' }}
+        run: .venv/bin/python -m scripts.run_suite "$OTA_SUITE" --engine cli --out runs/ci
