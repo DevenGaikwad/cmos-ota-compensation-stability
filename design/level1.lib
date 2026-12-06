@@ -1,0 +1,6 @@
+* AL08-compatible educational MOS parameters. Geometry in metres.
+* Project reproduction fixture. Foundry data, mismatch and noise are outside its scope.
+.model EDU_N NMOS (LEVEL=1 VTO=0.45 KP=200u GAMMA=0.4 PHI=0.7 LAMBDA=0.02
++ TOX=10n CGSO=0.15n CGDO=0.15n CBD=1f CBS=1f)
+.model EDU_P PMOS (LEVEL=1 VTO=-0.45 KP=100u GAMMA=0.4 PHI=0.7 LAMBDA=0.02
++ TOX=10n CGSO=0.15n CGDO=0.15n CBD=1f CBS=1f)
