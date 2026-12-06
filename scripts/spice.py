@@ -52,6 +52,7 @@ class Case:
     p_vto_shift: float = 0.0
     stage: str = "comparison"
     integration: str = "trap"
+    sampling: int | None = None
 
     @property
     def bn(self):
@@ -71,7 +72,9 @@ class Case:
 
     @property
     def points(self):
-        return PROFILE["refined_points_per_decade"] if self.refined else PROFILE["points_per_decade"]
+        return self.sampling or (
+            PROFILE["refined_points_per_decade"] if self.refined else PROFILE["points_per_decade"]
+        )
 
 
 class SpiceError(RuntimeError):
@@ -190,14 +193,14 @@ def ac_command(case):
     return f"ac dec {case.points} {low} {high}"
 
 
-def loop_deck(case):
+def loop_deck(case, swapped=False):
     op = op_vectors()
     sources = [f"VIN inp 0 {case.vcm_v:.16g}", "VPROBE inn out DC 0 AC 1"]
     steps = [
         "op", "wrdata op.dat " + " ".join(op),
         ac_command(case), "wrdata loop.dat v(out) v(inn) v(x) i(vprobe)",
     ]
-    return render(case, sources, steps), {"op.dat": 1 + len(op), "loop.dat": 9}
+    return render(case, sources, steps, swapped=swapped), {"op.dat": 1 + len(op), "loop.dat": 9}
 
 
 def y_deck(case, dc_out, from_output, drive=1.0):
@@ -251,9 +254,10 @@ def transient_deck(case, step_v, direction, observe_s=None, coarse=False):
 
 
 def dc_deck(case, swapped=False, load_resistor=None):
+    op = op_vectors()
     sources = [f"VIN inp 0 {case.vcm_v:.16g}", "VPROBE inn out 0"]
-    steps = ["dc VIN 0.55 1.55 0.002", "wrdata dc.dat v(inp) v(out) v(x) v(xu.tail) i(vsupply)"]
-    return render(case, sources, steps, swapped=swapped, load_resistor=load_resistor), {"dc.dat": 6}
+    steps = ["save all " + " ".join(op[12:]), "dc VIN 0.55 1.55 0.002", "wrdata dc.dat " + " ".join(op)]
+    return render(case, sources, steps, swapped=swapped, load_resistor=load_resistor), {"dc.dat": 1 + len(op)}
 
 
 def pz_deck(case, dc_out=None):
@@ -265,3 +269,32 @@ def pz_deck(case, dc_out=None):
 
 def complex_col(table, vector):
     return table[:, 1 + 2 * vector] + 1j * table[:, 2 + 2 * vector]
+
+
+def calibration_deck():
+    netlist = [
+        "Device sign, transconductance and resistor power convention",
+        ".include level1.lib", ".temp 27", ".options tnom=27 reltol=1e-7",
+        "VGN gn 0 0.7", "VDN dn 0 0.8",
+        "VPS ps 0 1.8", "EGP gp ps gn 0 -1", "VDP dp 0 1.0",
+        "MN dn gn 0 0 EDU_N W=4u L=1u", "MP dp gp ps ps EDU_P W=4u L=1u",
+        "VTEST test 0 1", "RTEST test 0 1k",
+        ".control", *PREAMBLE, "op", "wrdata op.dat @mn[gm] @mp[gm] i(vtest)",
+        "dc VGN 0.699 0.701 0.0005", "wrdata sweep.dat v(gn) i(vdn) i(vdp) i(vtest)",
+        "quit", ".endc", ".end", "",
+    ]
+    return "\n".join(netlist), {"op.dat": 4, "sweep.dat": 5}
+
+
+def startup_deck(case):
+    sources = [
+        f"EBASE base 0 vdd 0 {case.vcm_v / case.vdd_v:.16g}",
+        "VIN inp base PWL(0 0 2u 0 2.001u 10m 4u 10m)",
+        "VPROBE inn out 0",
+    ]
+    steps = ["tran 0.5n 4u 0 0.5n", "wrdata start.dat v(vdd) v(inp) v(out) v(x) i(vsupply)"]
+    deck = render(case, sources, steps)
+    deck = deck.replace(f"VSUPPLY vdd 0 {case.vdd_v:.12g}", f"VSUPPLY vdd 0 PWL(0 0 1u {case.vdd_v})")
+    deck = deck.replace(f"VBN bn 0 {case.bn:.12g}", f"EBN bn 0 vdd 0 {case.bn / case.vdd_v:.16g}")
+    deck = deck.replace(f"VBP bp 0 {case.bp:.12g}", f"EBP bp 0 vdd 0 {case.bp / case.vdd_v:.16g}")
+    return deck, {"start.dat": 6}
